@@ -1,0 +1,402 @@
+[
+  {
+    "id": 1,
+    "question": "List all products",
+    "difficulty": "easy",
+    "category": "select",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT \"productCode\", \"productName\", \"productLine\", \"productVendor\", \"quantityInStock\", \"buyPrice\", \"MSRP\" FROM products ORDER BY \"productName\";"
+  },
+  {
+    "id": 2,
+    "question": "Get all customers",
+    "difficulty": "easy",
+    "category": "select",
+    "tables": ["customers"],
+    "ground_truth_sql": "SELECT \"customerNumber\", \"customerName\", \"contactFirstName\", \"contactLastName\", phone, city, country, \"creditLimit\" FROM customers ORDER BY \"customerName\";"
+  },
+  {
+    "id": 3,
+    "question": "Show all orders",
+    "difficulty": "easy",
+    "category": "select",
+    "tables": ["orders"],
+    "ground_truth_sql": "SELECT \"orderNumber\", \"orderDate\", \"requiredDate\", \"shippedDate\", status, \"customerNumber\" FROM orders ORDER BY \"orderNumber\";"
+  },
+  {
+    "id": 4,
+    "question": "List all employees",
+    "difficulty": "easy",
+    "category": "select",
+    "tables": ["employees"],
+    "ground_truth_sql": "SELECT \"employeeNumber\", \"firstName\", \"lastName\", email, \"jobTitle\", \"officeCode\", \"reportsTo\" FROM employees ORDER BY \"employeeNumber\";"
+  },
+  {
+    "id": 5,
+    "question": "Get all offices",
+    "difficulty": "easy",
+    "category": "select",
+    "tables": ["offices"],
+    "ground_truth_sql": "SELECT \"officeCode\", city, phone, \"addressLine1\", \"addressLine2\", state, country, \"postalCode\", territory FROM offices ORDER BY \"officeCode\";"
+  },
+  {
+    "id": 6,
+    "question": "Show all product lines",
+    "difficulty": "easy",
+    "category": "select",
+    "tables": ["productlines"],
+    "ground_truth_sql": "SELECT \"productLine\", \"textDescription\" FROM productlines ORDER BY \"productLine\";"
+  },
+  {
+    "id": 7,
+    "question": "List all payments",
+    "difficulty": "easy",
+    "category": "select",
+    "tables": ["payments"],
+    "ground_truth_sql": "SELECT \"customerNumber\", \"checkNumber\", \"paymentDate\", amount FROM payments ORDER BY \"paymentDate\", \"customerNumber\";"
+  },
+  {
+    "id": 8,
+    "question": "Get product names and prices",
+    "difficulty": "easy",
+    "category": "projection",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT \"productName\", \"buyPrice\", \"MSRP\" FROM products ORDER BY \"productName\";"
+  },
+  {
+    "id": 9,
+    "question": "Get customer names and cities",
+    "difficulty": "easy",
+    "category": "projection",
+    "tables": ["customers"],
+    "ground_truth_sql": "SELECT \"customerName\", city FROM customers ORDER BY \"customerName\";"
+  },
+  {
+    "id": 10,
+    "question": "List employee first and last names",
+    "difficulty": "easy",
+    "category": "projection",
+    "tables": ["employees"],
+    "ground_truth_sql": "SELECT \"firstName\", \"lastName\" FROM employees ORDER BY \"lastName\", \"firstName\";"
+  },
+  {
+    "id": 11,
+    "question": "Get all order dates",
+    "difficulty": "easy",
+    "category": "projection",
+    "tables": ["orders"],
+    "ground_truth_sql": "SELECT \"orderNumber\", \"orderDate\" FROM orders ORDER BY \"orderDate\", \"orderNumber\";"
+  },
+  {
+    "id": 12,
+    "question": "Show product vendor list",
+    "difficulty": "easy",
+    "category": "distinct",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT DISTINCT \"productVendor\" FROM products ORDER BY \"productVendor\";"
+  },
+  {
+    "id": 13,
+    "question": "Get all product codes",
+    "difficulty": "easy",
+    "category": "projection",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT \"productCode\" FROM products ORDER BY \"productCode\";"
+  },
+  {
+    "id": 14,
+    "question": "List all countries from offices",
+    "difficulty": "easy",
+    "category": "distinct",
+    "tables": ["offices"],
+    "ground_truth_sql": "SELECT DISTINCT country FROM offices ORDER BY country;"
+  },
+  {
+    "id": 15,
+    "question": "Show all order statuses",
+    "difficulty": "easy",
+    "category": "distinct",
+    "tables": ["orders"],
+    "ground_truth_sql": "SELECT DISTINCT status FROM orders ORDER BY status;"
+  },
+  {
+    "id": 16,
+    "question": "Get all payment amounts",
+    "difficulty": "easy",
+    "category": "projection",
+    "tables": ["payments"],
+    "ground_truth_sql": "SELECT \"checkNumber\", \"paymentDate\", amount FROM payments ORDER BY amount DESC, \"paymentDate\";"
+  },
+  {
+    "id": 17,
+    "question": "List all job titles",
+    "difficulty": "easy",
+    "category": "distinct",
+    "tables": ["employees"],
+    "ground_truth_sql": "SELECT DISTINCT \"jobTitle\" FROM employees ORDER BY \"jobTitle\";"
+  },
+  {
+    "id": 18,
+    "question": "Get customer phone numbers",
+    "difficulty": "easy",
+    "category": "projection",
+    "tables": ["customers"],
+    "ground_truth_sql": "SELECT \"customerName\", phone FROM customers ORDER BY \"customerName\";"
+  },
+  {
+    "id": 19,
+    "question": "Show product MSRP values",
+    "difficulty": "easy",
+    "category": "projection",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT \"productName\", \"MSRP\" FROM products ORDER BY \"MSRP\" DESC, \"productName\";"
+  },
+  {
+    "id": 20,
+    "question": "List order numbers",
+    "difficulty": "easy",
+    "category": "projection",
+    "tables": ["orders"],
+    "ground_truth_sql": "SELECT \"orderNumber\" FROM orders ORDER BY \"orderNumber\";"
+  },
+  {
+    "id": 21,
+    "question": "Get orders with customer names",
+    "difficulty": "medium",
+    "category": "join",
+    "tables": ["orders", "customers"],
+    "ground_truth_sql": "SELECT o.\"orderNumber\", o.\"orderDate\", o.status, c.\"customerName\" FROM orders o JOIN customers c ON o.\"customerNumber\" = c.\"customerNumber\" ORDER BY o.\"orderNumber\";"
+  },
+  {
+    "id": 22,
+    "question": "Get employees with office city",
+    "difficulty": "medium",
+    "category": "join",
+    "tables": ["employees", "offices"],
+    "ground_truth_sql": "SELECT e.\"employeeNumber\", e.\"firstName\", e.\"lastName\", e.\"jobTitle\", o.city AS office_city FROM employees e JOIN offices o ON e.\"officeCode\" = o.\"officeCode\" ORDER BY e.\"employeeNumber\";"
+  },
+  {
+    "id": 23,
+    "question": "Get payments with customer names",
+    "difficulty": "medium",
+    "category": "join",
+    "tables": ["payments", "customers"],
+    "ground_truth_sql": "SELECT p.\"checkNumber\", p.\"paymentDate\", p.amount, c.\"customerName\" FROM payments p JOIN customers c ON p.\"customerNumber\" = c.\"customerNumber\" ORDER BY p.\"paymentDate\", p.\"checkNumber\";"
+  },
+  {
+    "id": 24,
+    "question": "Get order details with product names",
+    "difficulty": "medium",
+    "category": "join",
+    "tables": ["orderdetails", "products"],
+    "ground_truth_sql": "SELECT od.\"orderNumber\", od.\"productCode\", p.\"productName\", od.\"quantityOrdered\", od.\"priceEach\" FROM orderdetails od JOIN products p ON od.\"productCode\" = p.\"productCode\" ORDER BY od.\"orderNumber\", od.\"orderLineNumber\";"
+  },
+  {
+    "id": 25,
+    "question": "Get products with product line description",
+    "difficulty": "medium",
+    "category": "join",
+    "tables": ["products", "productlines"],
+    "ground_truth_sql": "SELECT p.\"productCode\", p.\"productName\", p.\"productLine\", pl.\"textDescription\" FROM products p JOIN productlines pl ON p.\"productLine\" = pl.\"productLine\" ORDER BY p.\"productName\";"
+  },
+  {
+    "id": 26,
+    "question": "Get customers with sales rep names",
+    "difficulty": "medium",
+    "category": "join",
+    "tables": ["customers", "employees"],
+    "ground_truth_sql": "SELECT c.\"customerNumber\", c.\"customerName\", e.\"firstName\" || ' ' || e.\"lastName\" AS sales_rep_name FROM customers c LEFT JOIN employees e ON c.\"salesRepEmployeeNumber\" = e.\"employeeNumber\" ORDER BY c.\"customerName\";"
+  },
+  {
+    "id": 27,
+    "question": "Get orders with customer city",
+    "difficulty": "medium",
+    "category": "join",
+    "tables": ["orders", "customers"],
+    "ground_truth_sql": "SELECT o.\"orderNumber\", o.\"orderDate\", o.status, c.city AS customer_city FROM orders o JOIN customers c ON o.\"customerNumber\" = c.\"customerNumber\" ORDER BY o.\"orderNumber\";"
+  },
+  {
+    "id": 28,
+    "question": "Get employees and their manager",
+    "difficulty": "medium",
+    "category": "self join",
+    "tables": ["employees"],
+    "ground_truth_sql": "SELECT e.\"employeeNumber\", e.\"firstName\" || ' ' || e.\"lastName\" AS employee_name, m.\"firstName\" || ' ' || m.\"lastName\" AS manager_name FROM employees e LEFT JOIN employees m ON e.\"reportsTo\" = m.\"employeeNumber\" ORDER BY e.\"employeeNumber\";"
+  },
+  {
+    "id": 29,
+    "question": "Get orderdetails with product vendor",
+    "difficulty": "medium",
+    "category": "join",
+    "tables": ["orderdetails", "products"],
+    "ground_truth_sql": "SELECT od.\"orderNumber\", od.\"productCode\", p.\"productVendor\", od.\"quantityOrdered\", od.\"priceEach\" FROM orderdetails od JOIN products p ON od.\"productCode\" = p.\"productCode\" ORDER BY od.\"orderNumber\", od.\"orderLineNumber\";"
+  },
+  {
+    "id": 30,
+    "question": "Get payments with customer country",
+    "difficulty": "medium",
+    "category": "join",
+    "tables": ["payments", "customers"],
+    "ground_truth_sql": "SELECT p.\"checkNumber\", p.\"paymentDate\", p.amount, c.country AS customer_country FROM payments p JOIN customers c ON p.\"customerNumber\" = c.\"customerNumber\" ORDER BY p.\"paymentDate\", p.\"checkNumber\";"
+  },
+  {
+    "id": 31,
+    "question": "Count customers per country",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "tables": ["customers"],
+    "ground_truth_sql": "SELECT country, COUNT(*) AS customer_count FROM customers GROUP BY country ORDER BY customer_count DESC, country;"
+  },
+  {
+    "id": 32,
+    "question": "Total payments per customer",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "tables": ["payments", "customers"],
+    "ground_truth_sql": "SELECT c.\"customerNumber\", c.\"customerName\", ROUND(SUM(p.amount), 2) AS total_payments FROM customers c JOIN payments p ON c.\"customerNumber\" = p.\"customerNumber\" GROUP BY c.\"customerNumber\", c.\"customerName\" ORDER BY total_payments DESC, c.\"customerName\";"
+  },
+  {
+    "id": 33,
+    "question": "Number of orders per status",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "tables": ["orders"],
+    "ground_truth_sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC, status;"
+  },
+  {
+    "id": 34,
+    "question": "Products per product line",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT \"productLine\", COUNT(*) AS product_count FROM products GROUP BY \"productLine\" ORDER BY product_count DESC, \"productLine\";"
+  },
+  {
+    "id": 35,
+    "question": "Employees per office",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "tables": ["employees", "offices"],
+    "ground_truth_sql": "SELECT o.\"officeCode\", o.city, COUNT(e.\"employeeNumber\") AS employee_count FROM offices o LEFT JOIN employees e ON o.\"officeCode\" = e.\"officeCode\" GROUP BY o.\"officeCode\", o.city ORDER BY employee_count DESC, o.\"officeCode\";"
+  },
+  {
+    "id": 36,
+    "question": "Total stock per product vendor",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT \"productVendor\", SUM(\"quantityInStock\") AS total_stock FROM products GROUP BY \"productVendor\" ORDER BY total_stock DESC, \"productVendor\";"
+  },
+  {
+    "id": 37,
+    "question": "Average buy price per product line",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT \"productLine\", ROUND(AVG(\"buyPrice\"), 2) AS average_buy_price FROM products GROUP BY \"productLine\" ORDER BY average_buy_price DESC, \"productLine\";"
+  },
+  {
+    "id": 38,
+    "question": "Orders per customer",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "tables": ["orders", "customers"],
+    "ground_truth_sql": "SELECT c.\"customerNumber\", c.\"customerName\", COUNT(o.\"orderNumber\") AS order_count FROM customers c LEFT JOIN orders o ON c.\"customerNumber\" = o.\"customerNumber\" GROUP BY c.\"customerNumber\", c.\"customerName\" ORDER BY order_count DESC, c.\"customerName\";"
+  },
+  {
+    "id": 39,
+    "question": "Max MSRP per product line",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT \"productLine\", MAX(\"MSRP\") AS max_msrp FROM products GROUP BY \"productLine\" ORDER BY max_msrp DESC, \"productLine\";"
+  },
+  {
+    "id": 40,
+    "question": "Min buy price per vendor",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT \"productVendor\", MIN(\"buyPrice\") AS min_buy_price FROM products GROUP BY \"productVendor\" ORDER BY min_buy_price ASC, \"productVendor\";"
+  },
+  {
+    "id": 41,
+    "question": "Total number of customers",
+    "difficulty": "easy",
+    "category": "count",
+    "tables": ["customers"],
+    "ground_truth_sql": "SELECT COUNT(*) AS total_customers FROM customers;"
+  },
+  {
+    "id": 42,
+    "question": "Total number of products",
+    "difficulty": "easy",
+    "category": "count",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT COUNT(*) AS total_products FROM products;"
+  },
+  {
+    "id": 43,
+    "question": "Total revenue from payments",
+    "difficulty": "easy",
+    "category": "aggregation",
+    "tables": ["payments"],
+    "ground_truth_sql": "SELECT ROUND(SUM(amount), 2) AS total_revenue FROM payments;"
+  },
+  {
+    "id": 44,
+    "question": "Average product price",
+    "difficulty": "easy",
+    "category": "aggregation",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT ROUND(AVG(\"buyPrice\"), 2) AS average_product_price FROM products;"
+  },
+  {
+    "id": 45,
+    "question": "Max payment amount",
+    "difficulty": "easy",
+    "category": "aggregation",
+    "tables": ["payments"],
+    "ground_truth_sql": "SELECT MAX(amount) AS max_payment_amount FROM payments;"
+  },
+  {
+    "id": 46,
+    "question": "Min payment amount",
+    "difficulty": "easy",
+    "category": "aggregation",
+    "tables": ["payments"],
+    "ground_truth_sql": "SELECT MIN(amount) AS min_payment_amount FROM payments;"
+  },
+  {
+    "id": 47,
+    "question": "Count total orders",
+    "difficulty": "easy",
+    "category": "count",
+    "tables": ["orders"],
+    "ground_truth_sql": "SELECT COUNT(*) AS total_orders FROM orders;"
+  },
+  {
+    "id": 48,
+    "question": "Total quantity in stock",
+    "difficulty": "easy",
+    "category": "aggregation",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT SUM(\"quantityInStock\") AS total_quantity_in_stock FROM products;"
+  },
+  {
+    "id": 49,
+    "question": "Average MSRP",
+    "difficulty": "easy",
+    "category": "aggregation",
+    "tables": ["products"],
+    "ground_truth_sql": "SELECT ROUND(AVG(\"MSRP\"), 2) AS average_msrp FROM products;"
+  },
+  {
+    "id": 50,
+    "question": "Number of employees",
+    "difficulty": "easy",
+    "category": "count",
+    "tables": ["employees"],
+    "ground_truth_sql": "SELECT COUNT(*) AS total_employees FROM employees;"
+  }
+]
